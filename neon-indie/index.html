@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Indie — BentoFolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --card: #14161c;
+      --card-2: #1a1d26;
+      --border: #262a36;
+      --text: #f8fafc;
+      --muted: #9ca3af;
+      --lime: #c8ff3e;
+      --lime-ink: #0b0d07;
+      --violet: #a78bfa;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.55;
+      background-image: radial-gradient(rgba(200, 255, 62, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .tile-lime {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border-color: var(--lime);
+    }
+
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(200, 255, 62, 0.12);
+      color: var(--lime);
+      border: 1px solid rgba(200, 255, 62, 0.3);
+      margin-bottom: 18px;
+    }
+
+    .hero-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      margin-bottom: 12px;
+    }
+
+    .hero-bio { font-size: 16px; color: var(--muted); max-width: 48ch; margin-bottom: 24px; }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-lime {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .btn-lime:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.18s ease;
+    }
+    .btn-ghost:hover { border-color: var(--lime); }
+
+    .stats-grid {
+      display: grid;
+      gap: 12px;
+      height: 100%;
+    }
+    .stat-box {
+      background: rgba(11, 13, 7, 0.08);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stat-val { font-family: "Space Grotesk", sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
+    .stat-lbl { font-size: 13px; font-weight: 600; opacity: 0.78; }
+
+    .section-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .shipped-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .ship-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ship-card:hover { border-color: var(--lime); transform: translateY(-2px); }
+
+    .ship-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .ship-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(167, 139, 250, 0.14);
+      color: var(--violet);
+    }
+    .ship-title { font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 700; margin-top: 8px; }
+    .ship-desc { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+    .ship-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ship-tag { font-size: 11.5px; color: var(--muted); background: var(--card); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+
+    /* Newsletter */
+    .nl-title { font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .nl-sub { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+    .nl-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nl-input {
+      flex: 1;
+      min-width: 180px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 14px;
+      outline: none;
+    }
+    .nl-input:focus { border-color: var(--lime); }
+
+    /* Social deck */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .social-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .social-tile:hover { border-color: var(--lime); transform: translateY(-2px); }
+    .social-tile strong { font-size: 14px; }
+    .social-tile span { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-bg.open { display: grid; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--lime);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .modal h2 { font-family: "Space Grotesk", sans-serif; font-size: 26px; margin: 10px 0; }
+    .modal p { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: all 0.22s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .span-8, .span-6, .span-4 { grid-column: span 12; }
+      .shipped-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="grid">
+      <section class="tile span-8">
+        <div class="kicker" id="status-kicker">● Available</div>
+        <h1 class="hero-name" id="name"></h1>
+        <p class="hero-bio" id="tagline"></p>
+        <div class="btn-row">
+          <a class="btn-lime" id="cta-primary" href="#" target="_blank" rel="noopener">Work with me →</a>
+          <button class="btn-ghost" id="copy-email" type="button">Copy Email</button>
+        </div>
+      </section>
+
+      <section class="tile tile-lime span-4">
+        <div class="stats-grid" id="metrics"></div>
+      </section>
+
+      <section class="tile span-12">
+        <div class="section-tag">Shipped Products & Case Studies</div>
+        <div class="shipped-grid" id="projects"></div>
+      </section>
+
+      <section class="tile span-6">
+        <div class="section-tag">Newsletter</div>
+        <div class="nl-title" id="nl-heading"></div>
+        <div class="nl-sub" id="nl-sub"></div>
+        <form class="nl-form" id="nl-form">
+          <input class="nl-input" type="email" id="nl-email" placeholder="you@domain.com" required />
+          <button class="btn-lime" type="submit" id="nl-btn">Subscribe</button>
+        </form>
+      </section>
+
+      <section class="tile span-6">
+        <div class="section-tag">Find me online</div>
+        <div class="social-grid" id="socials"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-bg" id="modal-bg">
+    <div class="modal">
+      <span class="ship-badge" id="m-badge"></span>
+      <h2 id="m-title"></h2>
+      <p id="m-body"></p>
+      <div class="btn-row">
+        <a class="btn-lime" id="m-link" href="#" target="_blank" rel="noopener">Launch Project ↗</a>
+        <button class="btn-ghost" id="m-close" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Done</div>
+
+  <script src="../config.js"></script>
+  <script>
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function render(cfg) {
+      if (!cfg) return;
+      window.__CURRENT_CFG = cfg;
+      const p = cfg.profile || {};
+      const nl = cfg.newsletter || {};
+      document.title = `${p.name || "Indie"} — Launchpad`;
+      document.getElementById("status-kicker").textContent = `● ${p.availability || p.role || "Shipping"}`;
+      document.getElementById("name").textContent = `${p.name || ""} — ${p.role || ""}`;
+      document.getElementById("tagline").textContent = p.tagline || "";
+
+      const cta = document.getElementById("cta-primary");
+      cta.textContent = `${(p.ctaPrimary && p.ctaPrimary.label) || "Get in touch"} →`;
+      cta.href = (p.ctaPrimary && p.ctaPrimary.url) || `mailto:${p.email || ""}`;
+      document.getElementById("copy-email").textContent = p.email || "Copy Email";
+
+      document.getElementById("metrics").innerHTML = (cfg.metrics || []).map((m) => `
+        <div class="stat-box">
+          <span class="stat-lbl">${esc(m.label)}</span>
+          <span class="stat-val">${esc(m.value)}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("projects").innerHTML = (cfg.projects || []).map((proj, i) => `
+        <button class="ship-card" type="button" data-idx="${i}">
+          <div>
+            <div class="ship-top">
+              <span class="ship-badge">${esc(proj.badge)}</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted)">${esc(proj.year)}</span>
+            </div>
+            <div class="ship-title">${esc(proj.title)}</div>
+            <div class="ship-desc">${esc(proj.summary)}</div>
+          </div>
+          <div class="ship-tags">${(proj.tags || []).map((t) => `<span class="ship-tag">${esc(t)}</span>`).join("")}</div>
+        </button>
+      `).join("");
+
+      document.querySelectorAll(".ship-card").forEach((el) => {
+        el.addEventListener("click", () => {
+          const proj = cfg.projects[Number(el.dataset.idx)];
+          document.getElementById("m-badge").textContent = `${proj.badge} · ${proj.year}`;
+          document.getElementById("m-title").textContent = proj.title;
+          document.getElementById("m-body").textContent = proj.details || proj.summary;
+          document.getElementById("m-link").href = proj.url || "#";
+          document.getElementById("modal-bg").classList.add("open");
+        });
+      });
+
+      document.getElementById("nl-heading").textContent = nl.heading || "Stay in the loop";
+      document.getElementById("nl-sub").textContent = nl.subtext || "Occasional updates on what I'm building.";
+      document.getElementById("nl-btn").textContent = nl.buttonText || "Subscribe";
+
+      document.getElementById("socials").innerHTML = (cfg.socials || []).map((s) => `
+        <a class="social-tile" href="${esc(s.url)}" target="_blank" rel="noopener">
+          <strong>${esc(s.name)} ↗</strong>
+          <span>${esc(s.handle)}</span>
+        </a>
+      `).join("");
+    }
+
+    document.getElementById("m-close").addEventListener("click", () => document.getElementById("modal-bg").classList.remove("open"));
+    document.getElementById("modal-bg").addEventListener("click", (e) => { if (e.target.id === "modal-bg") e.target.classList.remove("open"); });
+
+    document.getElementById("copy-email").addEventListener("click", () => {
+      const email = (window.__CURRENT_CFG && window.__CURRENT_CFG.profile && window.__CURRENT_CFG.profile.email) || "";
+      if (!email) return;
+      navigator.clipboard?.writeText(email);
+      toast(`Copied ${email}`);
+    });
+
+    document.getElementById("nl-form").addEventListener("submit", (e) => {
+      const nl = (window.__CURRENT_CFG && window.__CURRENT_CFG.newsletter) || {};
+      if (!nl.actionUrl) {
+        e.preventDefault();
+        toast("Subscribed! (Connect your ConvertKit/Beehiiv URL in config.js)");
+        document.getElementById("nl-email").value = "";
+      }
+    });
+
+    window.addEventListener("message", (e) => {
+      if (e.data && e.data.type === "BENTOFOLIO_UPDATE") render(e.data.config);
+    });
+
+    render(window.BENTOFOLIO_CONFIG);
+  </script>
+</body>
+</html>
