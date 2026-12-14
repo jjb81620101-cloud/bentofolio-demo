@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BentoFolio Kit — Live Interactive Demo (3 Themes)</title>
+  <meta name="description" content="Preview all 3 BentoFolio Kit portfolio themes live. Edit visually offline, export a single index.html, and host for $0/month." />
+  <style>
+    :root {
+      --bg: #090a0d;
+      --bar: #11131a;
+      --border: #252936;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --cta: #c8ff3e;
+      --cta-ink: #0b0d07;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .tab {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active { background: var(--accent); color: #fff; }
+    .vp-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .vp-btn.active { color: var(--text); border-color: #475569; background: #1e2230; }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cta);
+      color: var(--cta-ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 15px;
+      border-radius: 9px;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+    .cta-btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .stage {
+      display: flex;
+      justify-content: center;
+      overflow: auto;
+      padding: 0;
+      background: #07080a;
+    }
+    .stage.mobile-mode { padding: 18px; }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #09090b;
+      transition: width 0.25s ease;
+    }
+    iframe.mobile {
+      width: 410px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      BentoFolio Kit
+      <span class="pill">Live Demo · 3 Themes</span>
+    </div>
+    <div class="controls">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-src="./obsidian-studio/index.html" type="button">Obsidian Studio</button>
+        <button class="tab" data-src="./editorial-paper/index.html" type="button">Editorial Paper</button>
+        <button class="tab" data-src="./neon-indie/index.html" type="button">Neon Indie</button>
+      </div>
+      <button class="vp-btn active" id="vp-desktop" type="button">Desktop</button>
+      <button class="vp-btn" id="vp-mobile" type="button">Mobile</button>
+      <a class="cta-btn" href="https://jjb816.gumroad.com/l/bentofolio-kit" target="_blank" rel="noopener">
+        Get Full Kit + Visual Editor ($9) →
+      </a>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <iframe id="frame" src="./obsidian-studio/index.html" title="BentoFolio Live Preview"></iframe>
+  </main>
+
+  <script>
+    const frame = document.getElementById("frame");
+    const stage = document.getElementById("stage");
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        frame.src = btn.dataset.src;
+      });
+    });
+
+    document.getElementById("vp-desktop").addEventListener("click", (e) => {
+      frame.classList.remove("mobile");
+      stage.classList.remove("mobile-mode");
+      e.target.classList.add("active");
+      document.getElementById("vp-mobile").classList.remove("active");
+    });
+
+    document.getElementById("vp-mobile").addEventListener("click", (e) => {
+      frame.classList.add("mobile");
+      stage.classList.add("mobile-mode");
+      e.target.classList.add("active");
+      document.getElementById("vp-desktop").classList.remove("active");
+    });
+  </script>
+</body>
+</html>
