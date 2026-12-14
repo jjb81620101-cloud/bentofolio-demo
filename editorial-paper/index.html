@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editorial Paper — BentoFolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6f3ec;
+      --paper-card: #fbf9f4;
+      --ink: #171614;
+      --ink-muted: #5b574f;
+      --ink-subtle: #8c867a;
+      --rule: #ddd6c8;
+      --rule-strong: #171614;
+      --accent: #b45309;
+      --accent-bg: #fef3c7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sheet {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 42px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .status-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 40px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 42px;
+      align-items: end;
+    }
+
+    .hero h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(44px, 6.4vw, 72px);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 44ch;
+      margin-bottom: 26px;
+    }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-ink {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-ink:hover { background: transparent; color: var(--ink); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--rule-strong);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+    .ledger {
+      border-top: 1px solid var(--ink);
+      background: var(--paper-card);
+      padding: 18px 20px;
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .ledger-row:last-child { border-bottom: none; }
+    .ledger-val { font-family: "Instrument Serif", Georgia, serif; font-size: 32px; line-height: 1; }
+    .ledger-lbl { font-size: 13px; color: var(--ink-muted); }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 34px;
+      font-weight: 400;
+    }
+
+    /* Project Index */
+    .work-list { border-top: 1px solid var(--ink); margin-bottom: 52px; }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 56px 1.2fr 1.6fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 22px 12px;
+      border-bottom: 1px solid var(--rule);
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      cursor: pointer;
+      color: inherit;
+      transition: background 0.2s ease, padding-left 0.2s ease;
+    }
+    .work-item:hover { background: var(--paper-card); padding-left: 18px; }
+
+    .work-num { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-subtle); }
+    .work-title { font-family: "Instrument Serif", Georgia, serif; font-size: 28px; line-height: 1.1; }
+    .work-badge { font-size: 12px; color: var(--accent); font-weight: 500; margin-top: 4px; display: block; }
+    .work-summary { font-size: 14px; color: var(--ink-muted); }
+    .work-arrow { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--ink); }
+
+    /* Two-column lower grid */
+    .lower {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 44px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .exp-row {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .exp-row:first-child { border-top: 1px solid var(--ink); }
+    .exp-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .exp-role { font-weight: 600; font-size: 15px; }
+    .exp-note { font-size: 13.5px; color: var(--ink-muted); margin-top: 4px; }
+
+    .directory { border-top: 1px solid var(--ink); }
+    .dir-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 4px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      transition: padding-left 0.18s ease;
+    }
+    .dir-link:hover { padding-left: 8px; color: var(--accent); }
+
+    .stack-line {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .colophon {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-subtle);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Drawer modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 22, 20, 0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .backdrop.open { display: flex; }
+    .drawer {
+      width: min(500px, 100%);
+      height: 100%;
+      background: var(--paper);
+      border-left: 1.5px solid var(--ink);
+      padding: 36px 32px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .drawer h2 { font-family: "Instrument Serif", Georgia, serif; font-size: 42px; font-weight: 400; line-height: 1.05; margin: 14px 0; }
+    .drawer p { font-size: 15px; color: var(--ink-muted); line-height: 1.75; margin-bottom: 22px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .chip { font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 5px 10px; border: 1px solid var(--rule-strong); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 16px;
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 780px) {
+      .hero, .lower { grid-template-columns: 1fr; }
+      .work-item { grid-template-columns: 36px 1fr auto; }
+      .work-summary { grid-column: 2 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="masthead">
+      <div class="mono" id="masthead-left"></div>
+      <div class="mono status-inline" id="availability">
+        <span class="status-dot"></span>
+        <span id="availability-text"></span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1 id="name"></h1>
+        <p class="hero-sub" id="tagline"></p>
+        <div class="actions">
+          <a class="btn-ink" id="cta-primary" href="#" target="_blank" rel="noopener">Start a conversation →</a>
+          <button class="btn-outline" id="copy-email" type="button">Copy Email</button>
+        </div>
+      </div>
+      <aside class="ledger" id="metrics"></aside>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Selected Index</h2>
+        <span class="mono" style="color:var(--ink-subtle)">Click to read case notes</span>
+      </div>
+      <div class="work-list" id="work-list"></div>
+    </section>
+
+    <section class="lower" id="resume">
+      <div>
+        <div class="section-head">
+          <h2 class="section-title">Experience</h2>
+          <span class="mono" style="color:var(--ink-subtle)">Curriculum</span>
+        </div>
+        <div id="exp-list"></div>
+      </div>
+      <div>
+        <div class="section-head">
+          <h2 class="section-title">Directory</h2>
+          <span class="mono" style="color:var(--ink-subtle)">Links</span>
+        </div>
+        <div class="directory" id="socials"></div>
+        <div class="stack-line">
+          <div class="mono" style="margin-bottom:8px;color:var(--ink)">Core Craft & Tools</div>
+          <div id="stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon mono">
+      <span id="footer-copy"></span>
+      <span>Editorial Paper · BentoFolio</span>
+    </footer>
+  </div>
+
+  <div class="backdrop" id="backdrop" role="dialog" aria-modal="true">
+    <div class="drawer">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono" id="drawer-meta" style="color:var(--accent)"></span>
+          <button class="btn-outline" id="drawer-close" type="button" style="padding:6px 12px;">Close ✕</button>
+        </div>
+        <h2 id="drawer-title"></h2>
+        <p id="drawer-body"></p>
+        <div class="chip-row" id="drawer-tags"></div>
+      </div>
+      <div class="actions">
+        <a class="btn-ink" id="drawer-link" href="#" target="_blank" rel="noopener">Open Live Project ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script src="../config.js"></script>
+  <script>
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function render(cfg) {
+      if (!cfg) return;
+      window.__CURRENT_CFG = cfg;
+      const p = cfg.profile || {};
+      document.title = `${p.name || "Portfolio"} — Editorial`;
+      document.getElementById("masthead-left").textContent = `${p.role || ""} · ${p.location || ""}`;
+      document.getElementById("availability-text").textContent = p.availability || "";
+      document.getElementById("availability").style.display = p.available === false ? "none" : "inline-flex";
+      document.getElementById("name").textContent = p.name || "";
+      document.getElementById("tagline").textContent = p.tagline || "";
+
+      const cta = document.getElementById("cta-primary");
+      cta.textContent = `${(p.ctaPrimary && p.ctaPrimary.label) || "Get in touch"} →`;
+      cta.href = (p.ctaPrimary && p.ctaPrimary.url) || `mailto:${p.email || ""}`;
+      document.getElementById("copy-email").textContent = p.email || "Copy Email";
+      document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} ${p.name || ""}`;
+
+      document.getElementById("metrics").innerHTML = (cfg.metrics || []).map((m) => `
+        <div class="ledger-row">
+          <span class="ledger-lbl">${esc(m.label)}</span>
+          <span class="ledger-val">${esc(m.value)}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("work-list").innerHTML = (cfg.projects || []).map((proj, i) => `
+        <button class="work-item" type="button" data-idx="${i}">
+          <span class="work-num">0${i + 1}</span>
+          <div>
+            <div class="work-title">${esc(proj.title)}</div>
+            <span class="work-badge">${esc(proj.badge)} · ${esc(proj.year)}</span>
+          </div>
+          <div class="work-summary">${esc(proj.summary)}</div>
+          <span class="work-arrow">Read →</span>
+        </button>
+      `).join("");
+
+      document.querySelectorAll(".work-item").forEach((el) => {
+        el.addEventListener("click", () => openDrawer(cfg.projects[Number(el.dataset.idx)]));
+      });
+
+      document.getElementById("exp-list").innerHTML = (cfg.experience || []).map((e) => `
+        <div class="exp-row">
+          <div class="exp-top">
+            <span class="exp-role">${esc(e.role)} — ${esc(e.company)}</span>
+            <span class="mono" style="color:var(--ink-subtle)">${esc(e.period)}</span>
+          </div>
+          <div class="exp-note">${esc(e.note)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("socials").innerHTML = (cfg.socials || []).map((s) => `
+        <a class="dir-link" href="${esc(s.url)}" target="_blank" rel="noopener">
+          <span>${esc(s.name)}</span>
+          <span class="mono">${esc(s.handle)} ↗</span>
+        </a>
+      `).join("");
+
+      document.getElementById("stack").textContent = (cfg.stack || []).join(" · ");
+    }
+
+    function openDrawer(proj) {
+      if (!proj) return;
+      document.getElementById("drawer-meta").textContent = `${proj.badge} · ${proj.year}`;
+      document.getElementById("drawer-title").textContent = proj.title;
+      document.getElementById("drawer-body").textContent = proj.details || proj.summary;
+      document.getElementById("drawer-tags").innerHTML = (proj.tags || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("");
+      const link = document.getElementById("drawer-link");
+      link.href = proj.url || "#";
+      link.style.display = proj.url ? "inline-flex" : "none";
+      document.getElementById("backdrop").classList.add("open");
+    }
+
+    function closeDrawer() { document.getElementById("backdrop").classList.remove("open"); }
+    document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+    document.getElementById("backdrop").addEventListener("click", (e) => { if (e.target.id === "backdrop") closeDrawer(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+    document.getElementById("copy-email").addEventListener("click", () => {
+      const email = (window.__CURRENT_CFG && window.__CURRENT_CFG.profile && window.__CURRENT_CFG.profile.email) || "";
+      if (!email) return;
+      navigator.clipboard?.writeText(email);
+      const t = document.getElementById("toast");
+      t.textContent = `Copied ${email}`;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    });
+
+    window.addEventListener("message", (e) => {
+      if (e.data && e.data.type === "BENTOFOLIO_UPDATE") render(e.data.config);
+    });
+
+    render(window.BENTOFOLIO_CONFIG);
+  </script>
+</body>
+</html>
